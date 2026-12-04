@@ -82,6 +82,9 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
     .card { display: flex; flex-direction: column; gap: 16px; text-decoration: none; }
     .thumb { aspect-ratio: 4 / 3; border: 1px solid var(--line-strong); border-radius: 120px 120px 4px 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; color: var(--faint); transition: border-color .2s; }
+    .thumb-type { flex-direction: column; gap: 10px; font-family: var(--display); color: var(--ink); text-transform: uppercase; text-align: center; }
+    .thumb-type span { font-weight: 800; font-size: 44px; line-height: 0.95; letter-spacing: 0.02em; }
+    .thumb-type small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .card:hover .thumb { border-color: var(--ink); }
     .card-title { font-size: 20px; font-weight: 500; }
@@ -166,6 +169,7 @@
         <div class="filters" role="group" aria-label="Filter projects">
           <button type="button" data-filter="All" aria-pressed="true">All <span></span></button>
           <button type="button" data-filter="Games" aria-pressed="false">Games <span></span></button>
+          <button type="button" data-filter="Apps" aria-pressed="false">Apps <span></span></button>
           <button type="button" data-filter="Civic tech" aria-pressed="false">Civic tech <span></span></button>
           <button type="button" data-filter="Art &amp; comics" aria-pressed="false">Art &amp; comics <span></span></button>
           <button type="button" data-filter="Film" aria-pressed="false">Film <span></span></button>
@@ -174,6 +178,11 @@
       <div class="grid">
         <!-- One card per project. data-cat must match a filter name exactly.
              Swap [Screenshot] for <img src="assets/your-shot.jpg" alt="..."> -->
+        <a class="card" href="https://downbeatdancemap.com/" target="_blank" rel="noopener" data-cat="Apps">
+          <div class="thumb thumb-type"><span>Down<br>Beat</span><small>Seattle dance map</small></div>
+          <span class="card-title">Downbeat Dance Map</span>
+          <span class="card-meta">Apps · 2026 · downbeatdancemap.com ↗</span>
+        </a>
         <a class="card" href="#" data-cat="Games">
           <div class="thumb">[Screenshot]</div>
           <span class="card-title">[Game title]</span>

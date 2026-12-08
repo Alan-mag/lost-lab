@@ -87,17 +87,18 @@
     .thumb-type span { font-weight: 800; font-size: 44px; line-height: 0.95; letter-spacing: 0.02em; }
     .thumb-type small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
     /* Project covers, in each project's own branding */
-    .cover { flex-direction: column; gap: 14px; }
+    .cover { flex-direction: column; gap: 14px; container-type: inline-size; }
     .cover-downbeat { background: #0b0e10; border-color: #252c30; }
-    .thumb.cover-downbeat img { width: 104px; height: 104px; object-fit: contain; }
+    .thumb.cover-downbeat img { width: min(104px, 30cqw); height: auto; aspect-ratio: 1; object-fit: contain; }
     .db-word { display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'Jost', sans-serif; text-transform: uppercase; }
     .db-word small { font-size: 11px; font-weight: 500; letter-spacing: 0.42em; color: #34d399; padding-left: 0.42em; }
-    .db-word b { font-size: 26px; font-weight: 800; letter-spacing: 0.02em; color: #ffffff; }
+    .db-word b { font-size: min(26px, 9cqw); font-weight: 800; letter-spacing: 0.02em; color: #ffffff; }
     .cover-cafecito { background: #fff4e4; border-color: #fff4e4; position: relative; gap: 12px; }
     .cover-cafecito::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 16%; background: repeating-linear-gradient(90deg, #c93a20 0 22px, #fff4e4 22px 44px); }
-    .cc-logo { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-    .cc-mark { width: 60px; height: 60px; display: grid; place-items: center; background: #f6b23c; border: 2.5px solid #231a14; border-radius: 18px; box-shadow: 4px 4px 0 #231a14; }
-    .cc-word { font-family: 'Bricolage Grotesque', 'Jost', sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -1.5px; color: #231a14; text-transform: none; }
+    .cc-logo { display: flex; align-items: center; gap: 4cqw; margin-top: 12px; }
+    .cc-mark { width: min(60px, 17cqw); height: min(60px, 17cqw); display: grid; place-items: center; background: #f6b23c; border: 2.5px solid #231a14; border-radius: 28%; box-shadow: 3px 3px 0 #231a14; }
+    .cc-mark svg { width: 66%; height: 66%; }
+    .cc-word { font-family: 'Bricolage Grotesque', 'Jost', sans-serif; font-weight: 800; font-size: min(38px, 11cqw); letter-spacing: -0.04em; color: #231a14; text-transform: none; }
     .cc-word em { font-family: 'Caveat Brush', cursive; font-style: normal; font-weight: 400; letter-spacing: 0; color: #1f5e3b; }
     .cover-cafecito small { font-family: 'Bricolage Grotesque', 'Jost', sans-serif; font-size: 13px; font-weight: 800; color: #5a4a3e; letter-spacing: 0; }
     .card:hover .cover-downbeat { border-color: #34d399; }

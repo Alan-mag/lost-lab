@@ -9,6 +9,7 @@
   <link rel="icon" type="image/png" href="assets/logo_body.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat+Brush&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* Single dark theme, matching the Godot splash. Hairline rules echo the logo. */
@@ -85,6 +86,22 @@
     .thumb-type { flex-direction: column; gap: 10px; font-family: var(--display); color: var(--ink); text-transform: uppercase; text-align: center; }
     .thumb-type span { font-weight: 800; font-size: 44px; line-height: 0.95; letter-spacing: 0.02em; }
     .thumb-type small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
+    /* Project covers, in each project's own branding */
+    .cover { flex-direction: column; gap: 14px; }
+    .cover-downbeat { background: #0b0e10; border-color: #252c30; }
+    .thumb.cover-downbeat img { width: 104px; height: 104px; object-fit: contain; }
+    .db-word { display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: 'Jost', sans-serif; text-transform: uppercase; }
+    .db-word small { font-size: 11px; font-weight: 500; letter-spacing: 0.42em; color: #34d399; padding-left: 0.42em; }
+    .db-word b { font-size: 26px; font-weight: 800; letter-spacing: 0.02em; color: #ffffff; }
+    .cover-cafecito { background: #fff4e4; border-color: #fff4e4; position: relative; gap: 12px; }
+    .cover-cafecito::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 16%; background: repeating-linear-gradient(90deg, #c93a20 0 22px, #fff4e4 22px 44px); }
+    .cc-logo { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .cc-mark { width: 60px; height: 60px; display: grid; place-items: center; background: #f6b23c; border: 2.5px solid #231a14; border-radius: 18px; box-shadow: 4px 4px 0 #231a14; }
+    .cc-word { font-family: 'Bricolage Grotesque', 'Jost', sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -1.5px; color: #231a14; text-transform: none; }
+    .cc-word em { font-family: 'Caveat Brush', cursive; font-style: normal; font-weight: 400; letter-spacing: 0; color: #1f5e3b; }
+    .cover-cafecito small { font-family: 'Bricolage Grotesque', 'Jost', sans-serif; font-size: 13px; font-weight: 800; color: #5a4a3e; letter-spacing: 0; }
+    .card:hover .cover-downbeat { border-color: #34d399; }
+    .card:hover .cover-cafecito { border-color: #f6b23c; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .card:hover .thumb { border-color: var(--ink); }
     .card-title { font-size: 20px; font-weight: 500; }
@@ -179,12 +196,12 @@
         <!-- One card per project. data-cat must match a filter name exactly.
              Swap [Screenshot] for <img src="assets/your-shot.jpg" alt="..."> -->
         <a class="card" href="https://downbeatdancemap.com/" target="_blank" rel="noopener" data-cat="Apps">
-          <div class="thumb thumb-type"><span>Down<br>Beat</span><small>Seattle dance map</small></div>
+          <div class="thumb cover cover-downbeat"><img src="assets/downbeat-logo.png" alt="" width="104" height="104"><span class="db-word"><small>Downbeat</small><b>Dance Map</b></span></div>
           <span class="card-title">Downbeat Dance Map</span>
           <span class="card-meta">Apps · 2026 · downbeatdancemap.com ↗</span>
         </a>
         <a class="card" href="https://cafecitochatclub.com/" target="_blank" rel="noopener" data-cat="Apps">
-          <div class="thumb thumb-type"><span>Cafecito<br>Club</span><small>English ↔ Spanish exchange</small></div>
+          <div class="thumb cover cover-cafecito"><span class="cc-logo"><span class="cc-mark"><svg width="40" height="40" viewBox="0 0 36 36" aria-hidden="true"><path d="M27 15h2a4 4 0 0 1 0 8h-2" stroke="#231a14" stroke-width="2.6" fill="none"/><path d="M4 13h23v9a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z" fill="#231a14"/><path d="M15.5 13H27v9a9 9 0 0 1-9 9h-2.5z" fill="#fff"/><path d="M15 11c0-5 5-9 11-9 0 6-5 9-11 9z" fill="#4fa36a" stroke="#231a14" stroke-width="1.4"/></svg></span><span class="cc-word">cafecito <em>club</em></span></span><small>English ↔ Spanish exchange</small></div>
           <span class="card-title">Cafecito Club</span>
           <span class="card-meta">Apps · 2026 · CafecitoChatClub.com ↗</span>
         </a>

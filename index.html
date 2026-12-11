@@ -140,6 +140,10 @@
     .cover-mah { background: rgb(251, 169, 61); border-color: rgb(251, 169, 61); padding: 0; }
     .thumb.cover-mah img { width: auto; height: 100%; object-fit: contain; }
     .card:hover .cover-mah { border-color: #fff; }
+    .thumb.cover-mars { background: linear-gradient(120deg, #44538c 0%, #644f8c 40%, #e5683f 82%, #ed723b 100%); border-color: #644f8c; }
+    .thumb.cover-mars img { width: min(240px, 64cqw); height: auto; object-fit: contain; }
+    .project-cover .thumb.hero-shot { background: #1a1210; }
+    .card:hover .cover-mars { border-color: #d9683f; }
     .card:hover .cover-downbeat { border-color: #34d399; }
     .card:hover .cover-cafecito { border-color: #f6b23c; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
@@ -251,6 +255,9 @@
         <button type="button" class="card" data-cat="Civic tech" data-title="Mutual Aid Hub" data-meta="Civic tech · 2020" data-url="" data-link="Front-end developer" data-desc="Built by the Town Hall Project team during the COVID-19 lockdowns to help people find and start mutual aid networks. A map of mutual aid networks and food resources across the US, kept current by volunteer researchers, with events that connected neighbors who wanted to start a network of their own. Built with React, Mapbox and Firestore. I was a developer on the team, focused on engineering the front-end UI.">
           <div class="thumb cover cover-mah"><img src="assets/mutual-aid-hub-poster.jpg" alt="" loading="lazy"><span class="veil"><b>Mutual Aid Hub</b><small>Civic tech · 2020</small></span></div>
         </button>
+        <button type="button" class="card" data-cat="Civic tech" data-title="Mars Perseverance Explorer" data-meta="Civic tech · 2020" data-url="" data-link="Front-end developer" data-hero="assets/mars-astronauts.jpg" data-desc="An interactive explorer for NASA&#x27;s Mars 2020 Perseverance mission, built around the rover&#x27;s launch and landing. A labeled diagram introduces the rover&#x27;s science instruments, from the Mastcam-Z cameras and SuperCam laser to SHERLOC and the MOXIE oxygen experiment, and a mission timeline runs from launch at Cape Canaveral to landing in Jezero Crater. Rover images courtesy of NASA/JPL-Caltech. I built the page as its front-end developer.">
+          <div class="thumb cover cover-mars"><img src="assets/mars2020-logo.png" alt="" loading="lazy"><span class="veil"><b>Mars Perseverance Explorer</b><small>Civic tech · 2020</small></span></div>
+        </button>
         <button type="button" class="card" data-cat="Games" data-title="[Game title]" data-meta="Games · [Year]" data-url="" data-link="" data-desc="[A short description of the project.]">
           <div class="thumb">[Screenshot]<span class="veil"><b>[Game title]</b><small>Games · [Year]</small></span></div>
         </button>
@@ -341,7 +348,9 @@
       document.querySelectorAll('.card').forEach(card => {
         card.addEventListener('click', () => {
           const d = card.dataset;
-          dlg.querySelector('.project-cover').innerHTML = card.querySelector('.thumb').outerHTML;
+          dlg.querySelector('.project-cover').innerHTML = d.hero
+            ? '<div class="thumb hero-shot"><img src="' + d.hero + '" alt=""></div>'
+            : card.querySelector('.thumb').outerHTML;
           document.getElementById('project-title').textContent = d.title;
           document.getElementById('project-meta').textContent = d.meta + (d.link ? ' · ' + d.link : '');
           document.getElementById('project-desc').textContent = d.desc;
